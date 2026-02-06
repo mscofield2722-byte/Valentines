@@ -1,0 +1,195 @@
+:root{
+  --bg1:#ffedf3;
+  --bg2:#ffe0ea;
+  --card:#ffffffcc;
+  --text:#2b1b22;
+  --pink:#ff4d7d;
+  --hot:#ff2e63;
+  --shadow: 0 20px 60px rgba(0,0,0,.12);
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100svh;
+  display:grid;
+  place-items:center;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--text);
+  background:
+    radial-gradient(1000px 700px at 20% 10%, var(--bg2), transparent 60%),
+    radial-gradient(900px 600px at 80% 90%, var(--bg2), transparent 55%),
+    linear-gradient(135deg, var(--bg1), #fff);
+  overflow:hidden;
+}
+
+.card{
+  width:min(560px, 92vw);
+  background:var(--card);
+  backdrop-filter: blur(10px);
+  border:1px solid rgba(255, 77, 125, .25);
+  border-radius:24px;
+  padding:28px 22px;
+  box-shadow:var(--shadow);
+  text-align:center;
+  position:relative;
+}
+
+.badge{
+  display:inline-block;
+  padding:8px 12px;
+  border-radius:999px;
+  font-weight:700;
+  background:rgba(255, 77, 125, .14);
+  border:1px solid rgba(255, 77, 125, .25);
+  margin-bottom:12px;
+}
+
+h1{
+  margin:8px 0 6px;
+  font-size: clamp(26px, 4vw, 34px);
+}
+
+.subtitle{
+  margin:0 0 18px;
+  opacity:.85;
+}
+
+.question-box{
+  margin:18px 0 16px;
+  padding:16px 14px;
+  border-radius:18px;
+  background:rgba(255, 77, 125, .08);
+  border:1px dashed rgba(255, 77, 125, .35);
+}
+
+.question-box h2{
+  margin:0 0 6px;
+  font-size: clamp(18px, 3.3vw, 22px);
+}
+
+.and{
+  color:var(--pink);
+  font-weight:900;
+}
+
+.tiny{
+  margin:6px 0 0;
+  font-size:13px;
+  opacity:.75;
+}
+
+.btn-row{
+  display:flex;
+  gap:12px;
+  justify-content:center;
+  flex-wrap:wrap;
+  margin-top:14px;
+}
+
+.btn{
+  border:none;
+  cursor:pointer;
+  padding:12px 16px;
+  border-radius:14px;
+  font-weight:800;
+  font-size:16px;
+  transition: transform .08s ease, box-shadow .2s ease, filter .2s ease;
+  box-shadow: 0 12px 30px rgba(255, 77, 125, .25);
+}
+
+.btn:active{ transform: translateY(2px) scale(.98); }
+
+.yes{
+  background: linear-gradient(135deg, #ff7aa2, var(--pink));
+  color:white;
+}
+
+.hell{
+  background: linear-gradient(135deg, #ff4d7d, var(--hot));
+  color:white;
+  filter:saturate(1.1);
+}
+
+.footer-note{
+  margin:16px 0 2px;
+  font-size:13px;
+  opacity:.7;
+}
+
+/* Floating hearts background */
+.hearts::before, .hearts::after{
+  content:"";
+  position:fixed;
+  inset:-40px;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(255,77,125,.25) 0 6px, transparent 7px),
+    radial-gradient(circle at 30% 80%, rgba(255,77,125,.18) 0 5px, transparent 6px),
+    radial-gradient(circle at 60% 30%, rgba(255,77,125,.22) 0 6px, transparent 7px),
+    radial-gradient(circle at 80% 70%, rgba(255,77,125,.16) 0 5px, transparent 6px);
+  animation: float 10s linear infinite;
+  pointer-events:none;
+}
+.hearts::after{
+  opacity:.7;
+  animation-duration: 14s;
+  transform: scale(1.2);
+}
+
+@keyframes float{
+  from{ transform: translateY(0); }
+  to{ transform: translateY(40px); }
+}
+
+/* Modal */
+.modal{
+  position:fixed;
+  inset:0;
+  display:none;
+  place-items:center;
+  background: rgba(0,0,0,.35);
+  padding:18px;
+}
+.modal.show{ display:grid; }
+
+.modal-card{
+  width:min(520px, 94vw);
+  background:white;
+  border-radius:22px;
+  padding:22px 18px;
+  box-shadow: var(--shadow);
+  text-align:center;
+  border:1px solid rgba(255,77,125,.25);
+}
+
+/* Cute gift */
+.gift{
+  position:relative;
+  width:120px;
+  height:120px;
+  margin:14px auto 8px;
+}
+.gift-top{
+  position:absolute;
+  left:10px; right:10px; top:18px;
+  height:28px;
+  border-radius:10px;
+  background: rgba(255,77,125,.25);
+  border:1px solid rgba(255,77,125,.3);
+}
+.gift-box{
+  position:absolute;
+  left:14px; right:14px; bottom:10px;
+  height:74px;
+  border-radius:14px;
+  background: rgba(255,77,125,.16);
+  border:1px solid rgba(255,77,125,.3);
+}
+.gift-ribbon{
+  position:absolute;
+  left:56px; top:10px; bottom:10px;
+  width:10px;
+  background: linear-gradient(180deg, var(--pink), var(--hot));
+  border-radius:10px;
+  box-shadow: 0 10px 20px rgba(255,77,125,.25);
+}
